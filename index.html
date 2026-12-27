@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Presentation Maker</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:#fff;
+}
+header{
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #293548;
+}
+.logo{font-size:21px;font-weight:800}
+.logo span{color:#69a9ff}
+main{max-width:1000px;margin:65px auto;padding:20px}
+.hero{text-align:center;margin-bottom:40px}
+.hero h1{font-size:42px;margin-bottom:12px}
+.hero p{color:#aab7c9;line-height:1.7}
+.panel{
+ background:#1b2739;
+ border:1px solid #33445d;
+ border-radius:20px;
+ padding:28px;
+}
+label{display:block;margin:18px 0 9px;font-weight:bold}
+input,select,textarea{
+ width:100%;padding:14px;
+ border-radius:10px;
+ border:1px solid #40516a;
+ background:#111c2d;color:white;
+ font-size:15px;
+}
+textarea{min-height:110px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+button{
+ width:100%;margin-top:25px;padding:16px;
+ border:0;border-radius:11px;
+ background:linear-gradient(90deg,#2879e8,#7359e8);
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer;
+}
+.note{color:#9aabc1;font-size:13px;text-align:center}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr}
+ .hero h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">AI <span>Presentation</span> Maker</div>
+ <div>PowerPoint Studio</div>
+</header>
+<main>
+ <section class="hero">
+  <h1>G‘oyalaringizni taqdimotga aylantiring</h1>
+  <p>Sun’iy intellekt yordamida zamonaviy, professional va vizual jihatdan boy PowerPoint taqdimotlari yarating.</p>
+ </section>
+ <section class="panel">
+  <label>Prezentatsiya mavzusi</label>
+  <textarea id="topic" placeholder="Masalan: Umumiy pedagogikada ta’lim metodlari"></textarea>
+  <div class="grid">
+   <div>
+    <label>Slaydlar soni</label>
+    <select id="count">
+     <option>8</option><option selected>12</option>
+     <option>15</option><option>20</option>
+     <option>25</option>
+    </select>
+   </div>
+   <div>
+    <label>Taqdimot tili</label>
+    <select id="language">
+     <option>O‘zbek tili</option>
+     <option>English</option>
+     <option>Русский</option>
+    </select>
+   </div>
+  </div>
+  <label>Dizayn uslubi</label>
+  <select id="design">
+   <option>Corporate Premium + Visual Infographic</option>
+   <option>Modern Academic</option>
+   <option>Minimalist</option>
+  </select>
+  <button onclick="generate()">Prezentatsiya yaratish →</button>
+  <p class="note">Natija PowerPoint (.pptx) formatida bo‘ladi.</p>
+ </section>
+</main>
+<script>
+function generate(){
+ const topic=document.getElementById('topic').value.trim();
+ if(!topic){alert("Avval mavzuni kiriting.");return;}
+ alert("Keyingi bosqichda AI yaratish tizimini ulaymiz.");
+}
+</script>
+</body>
+</html>
